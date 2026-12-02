@@ -4,7 +4,6 @@
 
 package jp.or.rim.kt.kemusiro.sound;
 
-import java.awt.Container;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Font;
@@ -12,11 +11,9 @@ import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.lang.System.Logger.Level;
-import java.util.logging.Logger;
 import javax.sound.sampled.LineEvent;
 import javax.swing.Box;
 import javax.swing.ButtonGroup;
-import javax.swing.JApplet;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -25,7 +22,6 @@ import javax.swing.JTextField;
 import javax.swing.border.EtchedBorder;
 
 import jp.or.rim.kt.kemusiro.sound.tone.FMParameter;
-import vavi.util.Debug;
 
 import static java.lang.System.getLogger;
 
@@ -36,11 +32,10 @@ import static java.lang.System.getLogger;
  * @author Kenichi Miyata (kemusiro&#x40;kt.rim.or.jp)
  * @version $Revision: 1.3 $
  */
-public class MMLPlayerApplet extends JApplet {
+public class MMLPlayerApplet extends JPanel {
 
     private static final System.Logger logger = getLogger(MMLPlayerApplet.class.getName());
 
-    private Container container;
     private JTextField ch1;
     private JTextField ch2;
     private JTextField ch3;
@@ -58,20 +53,17 @@ public class MMLPlayerApplet extends JApplet {
     private JButton buttonStop;
     private MMLPlayer player;
     private JLabel messageLabel;
-    private Logger printer;
+    private System.Logger printer;
 
-    @Override
-    public void init() {
+    public MMLPlayerApplet() {
         player = new MMLPlayer(e -> {
             if (e.getType() == LineEvent.Type.STOP) {
-                printer.info("please input MML strings!");
+                printer.log(Level.INFO, "please input MML strings!");
             }
         });
 
-        container = this.getContentPane();
-
         Box baseBox = Box.createVerticalBox();
-        container.add(baseBox);
+        this.add(baseBox);
 
         JLabel titleLabel = new JLabel("MML Player");
         titleLabel.setFont(new Font("SansSerif", Font.BOLD, 20));
@@ -241,11 +233,11 @@ public class MMLPlayerApplet extends JApplet {
                     mmls[2] = ch3.getText();
                     FMGeneralInstrument.setParameter(0, getFMParameter(0));
                     player.setMML(mmls);
-                    printer.info("start");
+                    printer.log(Level.INFO, "start");
                     player.start();
                 } else if (button == buttonStop) {
                     player.stop();
-                    printer.info("stopping...");
+                    printer.log(Level.INFO, "stopping...");
                 } else {
                     for (int i = 0; i < 4; i++) {
                         if (button == onOffStatus[i]) {
