@@ -44,7 +44,7 @@
           <plugin>
             <groupId>org.codehaus.mojo</groupId>
             <artifactId>properties-maven-plugin</artifactId>
-            <version>1.2.1</version>
+            <version>1.4.0</version>
             <executions>
               <execution>
                 <id>read-properties</id>
@@ -71,7 +71,7 @@
           <plugin>
             <artifactId>plantuml-generator-maven-plugin</artifactId>
             <groupId>de.elnarion.maven</groupId>
-            <version>1.1.2</version>
+            <version>3.0.1</version>
             <executions>
               <execution>
                 <id>generate-simple-diagram</id>
@@ -181,7 +181,7 @@
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-compiler-plugin</artifactId>
-        <version>3.12.1</version>
+        <version>3.16.0</version>
         <configuration>
           <source>25</source> <!-- TODO release causes compilation failure why? -->
           <target>25</target>
@@ -200,7 +200,7 @@
       <plugin>
         <groupId>org.codehaus.mojo</groupId>
         <artifactId>build-helper-maven-plugin</artifactId>
-        <version>3.2.0</version>
+        <version>3.9.0</version>
         <executions>
           <execution>
             <id>generate-test-sources</id>
@@ -234,7 +234,7 @@
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-source-plugin</artifactId>
-        <version>3.3.0</version>
+        <version>3.4.0</version>
         <executions>
           <execution>
             <id>attach-sources</id>
@@ -248,7 +248,7 @@
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-surefire-plugin</artifactId>
-        <version>3.2.5</version>
+        <version>3.6.0</version>
         <configuration>
           <argLine>
             -Xmx4G
@@ -272,7 +272,7 @@
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-antrun-plugin</artifactId>
-        <version>3.1.0</version>
+        <version>3.2.0</version>
         <executions>
           <execution>
             <id>IntegrationTest</id>
@@ -301,7 +301,7 @@
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-dependency-plugin</artifactId>
-        <version>3.6.1</version>
+        <version>3.11.0</version>
         <executions>
           <execution>
             <id>copy</id>
@@ -332,10 +332,10 @@
       <id>jitpack.io</id>
       <url>https://jitpack.io</url>
     </repository>
-<repository>
-  <id>gitlab-maven-packages</id> <!-- vavi-sound-nda -->
-  <url>https://gitlab.com/api/v4/projects/30804899/packages/maven</url>
-</repository>
+    <repository>
+      <id>gitlab-maven-packages</id> <!-- vavi-sound-nda -->
+      <url>https://gitlab.com/api/v4/projects/30804899/packages/maven</url>
+    </repository>
   </repositories>
 
   <dependencyManagement>
@@ -354,12 +354,12 @@
     <dependency>
       <groupId>com.github.umjammer</groupId>
       <artifactId>vavi-commons</artifactId>
-      <version>1.1.24</version>
+      <version>1.1.25</version>
     </dependency>
     <dependency>
       <groupId>com.github.umjammer</groupId> <!-- vavi / com.github.umjammer -->
       <artifactId>vavi-sound</artifactId>
-      <version>1.1.8</version>
+      <version>1.1.9</version>
     </dependency>
 
     <dependency>
@@ -393,7 +393,7 @@
     <dependency>
       <groupId>com.github.philburk</groupId>
       <artifactId>jsyn</artifactId>
-      <version>v17.2.0</version>
+      <version>17.3.1</version>
     </dependency>
 <!--
     <dependency>
@@ -405,7 +405,7 @@
     <dependency>
       <groupId>com.github.GrenderG</groupId>
       <artifactId>openDoja</artifactId>
-      <version>master-98aad0ff35-1</version>
+      <version>0.2.6</version>
     </dependency>
 
     <dependency>
@@ -447,7 +447,19 @@
       <artifactId>vavi-commons-sandbox</artifactId>
       <version>0.4.10</version>
       <scope>test</scope>
+      <exclusions>
+        <exclusion>
+          <groupId>com.google.guava</groupId>
+          <artifactId>guava</artifactId>
+        </exclusion>
+      </exclusions>
     </dependency>
+<dependency>
+  <groupId>com.google.guava</groupId>
+  <artifactId>guava</artifactId>
+  <version>33.8.0-jre</version>
+  <scope>test</scope>
+</dependency>
 
     <dependency>
       <groupId>${tritonus.groupId}</groupId>
@@ -501,7 +513,7 @@
     <dependency>
       <groupId>com.github.umjammer</groupId> <!-- net.javazoom / com.github.umjammer -->
       <artifactId>mp3spi</artifactId>
-      <version>1.9.20</version>
+      <version>1.9.22</version>
       <scope>test</scope>
       <exclusions>
         <exclusion>
@@ -586,8 +598,28 @@
           <groupId>org.bouncycastle</groupId>
           <artifactId>bcprov-jdk18on</artifactId>
         </exclusion>
+        <exclusion>
+          <groupId>org.json</groupId>
+          <artifactId>json</artifactId>
+        </exclusion>
+        <exclusion>
+          <groupId>io.opentelemetry</groupId>
+          <artifactId>opentelemetry-api</artifactId>
+        </exclusion>
       </exclusions>
     </dependency>
+<dependency>
+  <groupId>org.json</groupId>
+  <artifactId>json</artifactId>
+  <version>20260814</version>
+  <scope>test</scope>
+</dependency>
+<dependency>
+  <groupId>io.opentelemetry</groupId>
+  <artifactId>opentelemetry-api</artifactId>
+  <version>1.68.0</version>
+  <scope>test</scope>
+</dependency>
 
     <dependency>
       <groupId>com.github.umjammer</groupId>
@@ -612,46 +644,20 @@
     <dependency>
       <groupId>com.github.git-moss</groupId>
       <artifactId>ConvertWithMoss</artifactId>
-      <version>20.3.0</version>
+      <version>21.0.0</version>
       <scope>test</scope>
       <exclusions>
         <exclusion>
           <groupId>de.mossgrabers</groupId>
           <artifactId>uitools</artifactId>
         </exclusion>
-        <exclusion>
-          <groupId>com.fasterxml.jackson.core</groupId>
-          <artifactId>jackson-core</artifactId>
-        </exclusion>
-        <exclusion>
-          <groupId>com.fasterxml.jackson.core</groupId>
-          <artifactId>jackson-databind</artifactId>
-        </exclusion>
       </exclusions>
     </dependency>
-<dependency>
-  <groupId>com.github.git-moss</groupId>
-  <artifactId>uitools</artifactId>
-  <version>2.0.6</version>
-  <scope>test</scope>
-</dependency>
-<dependency>
-  <groupId>com.fasterxml.jackson.core</groupId>
-  <artifactId>jackson-core</artifactId>
-  <version>2.22.3</version>
-  <scope>test</scope>
-</dependency>
-<dependency>
-  <groupId>com.fasterxml.jackson.core</groupId>
-  <artifactId>jackson-databind</artifactId>
-  <version>2.22.3</version>
-  <scope>test</scope>
-</dependency>
 
     <dependency>
       <groupId>com.github.umjammer.vavi-commons</groupId>
       <artifactId>vavi-instrumentation</artifactId>
-      <version>1.1.24</version>
+      <version>1.1.25</version>
       <scope>test</scope>
     </dependency>
   </dependencies>
