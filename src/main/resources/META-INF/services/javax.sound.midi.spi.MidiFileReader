@@ -1,1 +1,2 @@
 #vavi.sound.midi.opl3.Opl3MidiFileReader
+vavi.sound.midi.musicxml.MusicXmlMidiFileReader
