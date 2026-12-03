@@ -53,6 +53,7 @@
 | sampled     | g729a         |       ✅       |       -        |       ✅        | [vavi-sound-amr](https://bitbucket.org/umjammer/vavi-sound-amr)                            | libCodec                                                                                                                     |                                                                   |
 | sampled     | amrnb         |       ✅       |       -        |       ✅        | [vavi-sound-amr](https://bitbucket.org/umjammer/vavi-sound-amr)                            | amrnb                                                                                                                        |                                                                   |
 | midi        | mml           |       ✅       |       -        |       ✅        | this                                                                                       | [mml](http://asamomiji.jp/contents/mml-player)                                                                               | pc-8801 `cmd sing` like                                           |
+| midi        | MusicXML      |       ✅       |       -        |       ✅        | this                                                                                       | [proxymusic](https://github.com/Audiveris/proxymusic)                                                                        | partwise, timewise, mxl                                           |
 | midi        | karplusStrong |       ✅       |       -        |       ✅        | this                                                                                       |                                                                                                                              |                                                                   |
 | sampled     | xma           |       ✅       |       -        |       ✅        | this                                                                                       | [Echo](https://github.com/IsaacMarovitz/Echo)                                                                                |                                                                   |
 | sampled     | wma           |       ✅       |       -        |       ✅        | this                                                                                       | ffmpeg                                                                                                                       |                                                                   |
@@ -74,6 +75,7 @@
  * OPL3 ([about 60 formats](src/main/java/vavi/sound/opl3/readme.md)) synthesizer Java MIDI SPI ... (candidate to graduate)
  * [iTunes Library (rococoa) ... Music.app Music Database](https://github.com/umjammer/vavi-sound-sandbox/tree/master/src/main/java/vavix/rococoa/ituneslibrary)
  * MML synthesizer Java MIDI SPI ... (done)
+ * MusicXML (partwise, timewise, mxl) Java MIDI SPI ... (done)
  * karplus strong synthesizer ... (done)
  * sf3, sf4, exs soundfont spi ... (done)
  * macOS AU panel ... (done)
