@@ -27,15 +27,16 @@ import javax.sound.midi.MidiMessage;
 import javax.sound.midi.Sequence;
 import javax.sound.midi.ShortMessage;
 import javax.sound.midi.Track;
-import javax.xml.bind.JAXBElement;
 
+import jakarta.xml.bind.JAXBElement;
 import org.audiveris.proxymusic.Attributes;
-import org.audiveris.proxymusic.BackwardForward;
 import org.audiveris.proxymusic.Backup;
+import org.audiveris.proxymusic.BackwardForward;
 import org.audiveris.proxymusic.Barline;
 import org.audiveris.proxymusic.Direction;
 import org.audiveris.proxymusic.DirectionType;
 import org.audiveris.proxymusic.Ending;
+import org.audiveris.proxymusic.Empty;
 import org.audiveris.proxymusic.Forward;
 import org.audiveris.proxymusic.Instrument;
 import org.audiveris.proxymusic.Key;
@@ -465,25 +466,20 @@ logger.log(Level.DEBUG, "channels run out: " + ps.part.getId());
         } catch (NumberFormatException e) {
             return 0;
         }
-        double unit = 0;
-        double dot = 0.5;
-        for (Object o : metronome.getBeatUnit()) {
-            if (o instanceof JAXBElement<?> e) {
-                switch (e.getName().getLocalPart()) {
-                    case "beat-unit" -> {
-                        if (unit != 0) return perMinute * unit; // 2nd beat unit of "q = h"
-                        unit = switch (String.valueOf(e.getValue())) {
-                            case "maxima" -> 32; case "long" -> 16; case "breve" -> 8;
-                            case "whole" -> 4; case "half" -> 2; case "quarter" -> 1;
-                            case "eighth" -> 0.5; case "16th" -> 0.25; case "32nd" -> 0.125;
-                            case "64th" -> 0.0625;
-                            default -> 0;
-                        };
-                        dot = unit / 2;
-                    }
-                    case "beat-unit-dot" -> { unit += dot; dot /= 2; }
-                }
-            }
+        // since MusicXML 4.0 the model has a single beat-unit and beat-unit-dot is a list of Empty markers
+        if (metronome.getBeatUnit() == null) return 0; // metric modulation via metronome-note
+        double unit = switch (metronome.getBeatUnit()) {
+            case "maxima" -> 32; case "long" -> 16; case "breve" -> 8;
+            case "whole" -> 4; case "half" -> 2; case "quarter" -> 1;
+            case "eighth" -> 0.5; case "16th" -> 0.25; case "32nd" -> 0.125;
+            case "64th" -> 0.0625;
+            default -> 0;
+        };
+        if (unit == 0) return 0;
+        double dot = unit / 2;
+        for (Empty d : metronome.getBeatUnitDot()) { // one per augmentation dot
+            unit += dot;
+            dot /= 2;
         }
         return perMinute * unit;
     }
