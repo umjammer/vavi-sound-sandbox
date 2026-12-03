@@ -57,6 +57,10 @@ class MusicXmlTest {
         return Files.exists(Paths.get("local.properties"));
     }
 
+    static {
+        System.setProperty("javax.sound.midi.Synthesizer", "#Gervill");
+    }
+
     static boolean onIde = System.getProperty("vavi.test", "").equals("ide");
     static long time = onIde ? 1000 * 1000 : 10 * 1000;
 
@@ -68,6 +72,7 @@ class MusicXmlTest {
 
     static final Path partwise = Paths.get("src/test/resources/musicxml/test.musicxml");
     static final Path timewise = Paths.get("src/test/resources/musicxml/timewise.musicxml");
+    static final Path metronome = Paths.get("src/test/resources/musicxml/metronome.musicxml");
 
     /** note on (velocity > 0) as {tick, channel, key, offTick} */
     static List<long[]> notes(Track track) {
@@ -164,6 +169,28 @@ piano.forEach(n -> Debug.printf("%d ch%d %d - %d", n[0], n[1], n[2], n[3]));
     }
 
     @Test
+    void testMetronome() throws Exception {
+        Sequence sequence = MidiSystem.getSequence(metronome.toFile());
+        assertEquals(2, sequence.getTracks().length);
+        assertEquals(4, notes(sequence.getTracks()[1]).size());
+
+        // metronome marks without sound tempo; quarter notes per minute
+        List<long[]> tempos = new ArrayList<>();
+        Track conductor = sequence.getTracks()[0];
+        for (int i = 0; i < conductor.size(); i++) {
+            if (conductor.get(i).getMessage() instanceof MetaMessage mm && mm.getType() == 0x51) {
+                byte[] d = mm.getData();
+                tempos.add(new long[] {conductor.get(i).getTick(), (d[0] & 0xff) << 16 | (d[1] & 0xff) << 8 | (d[2] & 0xff)});
+            }
+        }
+        int m = 4 * MusicXmlSequence.RESOLUTION;
+        assertArrayEquals(new long[] {0, 714286}, tempos.get(0), "quarter = 84");
+        assertArrayEquals(new long[] {m, 666667}, tempos.get(1), "dotted quarter = 60");
+        assertArrayEquals(new long[] {2 * m, 1142857}, tempos.get(2), "double dotted eighth = 60");
+        assertEquals(3, tempos.size(), "no tempo for metric modulation w/o beat-unit");
+    }
+
+    @Test
     void testMxl() throws Exception {
         ByteArrayOutputStream baos = new ByteArrayOutputStream();
         try (ZipOutputStream zos = new ZipOutputStream(baos)) {
@@ -231,6 +258,7 @@ piano.forEach(n -> Debug.printf("%d ch%d %d - %d", n[0], n[1], n[2], n[3]));
         Sequence sequence = MidiSystem.getSequence(Paths.get(musicxml).toFile());
 
         Synthesizer synthesizer = MidiSystem.getSynthesizer();
+Debug.println(synthesizer.getClass().getName());
         synthesizer.open();
         Sequencer sequencer = MidiSystem.getSequencer(false);
         sequencer.open();
