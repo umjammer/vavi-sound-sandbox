@@ -22,9 +22,9 @@
 
   <properties>
     <tritonus.groupId>com.github.umjammer.tritonus</tritonus.groupId> <!-- org.tritonus / com.github.umjammer.tritonus -->
-    <tritonus.version>0.3.18</tritonus.version>
+    <tritonus.version>0.3.19</tritonus.version>
     <rococoa.groupId>com.github.umjammer.rococoa</rococoa.groupId> <!-- org.rococoa / com.github.umjammer.rococoa -->
-    <rococoa.version>0.8.16</rococoa.version>
+    <rococoa.version>0.8.17</rococoa.version>
     <maven.plugin.validation>VERBOSE</maven.plugin.validation>
     <vavi.test.volume>0.02</vavi.test.volume>
     <vavi.test.volume.midi>0.2</vavi.test.volume.midi>
@@ -44,7 +44,7 @@
           <plugin>
             <groupId>org.codehaus.mojo</groupId>
             <artifactId>properties-maven-plugin</artifactId>
-            <version>1.4.0</version>
+            <version>1.5.0</version>
             <executions>
               <execution>
                 <id>read-properties</id>
@@ -248,7 +248,7 @@
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-surefire-plugin</artifactId>
-        <version>3.6.1</version>
+        <version>3.7.0</version>
         <configuration>
           <argLine>
             -Xmx4G
@@ -354,12 +354,12 @@
     <dependency>
       <groupId>com.github.umjammer</groupId>
       <artifactId>vavi-commons</artifactId>
-      <version>1.1.25</version>
+      <version>1.1.26</version>
     </dependency>
     <dependency>
       <groupId>com.github.umjammer</groupId> <!-- vavi / com.github.umjammer -->
       <artifactId>vavi-sound</artifactId>
-      <version>1.1.9</version>
+      <version>1.1.10</version>
     </dependency>
 
     <dependency>
@@ -416,7 +416,7 @@
     <dependency>
       <groupId>com.sun.istack</groupId>
       <artifactId>istack-commons-runtime</artifactId>
-      <version>4.2.0</version>
+      <version>4.2.1</version>
       <scope>runtime</scope>
     </dependency>
 
@@ -526,7 +526,7 @@
     <dependency>
       <groupId>com.github.umjammer</groupId> <!-- net.javazoom / com.github.umjammer -->
       <artifactId>mp3spi</artifactId>
-      <version>1.9.22</version>
+      <version>1.9.23</version>
       <scope>test</scope>
       <exclusions>
         <exclusion>
@@ -624,13 +624,13 @@
 <dependency>
   <groupId>org.json</groupId>
   <artifactId>json</artifactId>
-  <version>20260814</version>
+  <version>20261213</version>
   <scope>test</scope>
 </dependency>
 <dependency>
   <groupId>io.opentelemetry</groupId>
   <artifactId>opentelemetry-api</artifactId>
-  <version>1.68.0</version>
+  <version>1.69.1</version>
   <scope>test</scope>
 </dependency>
 
@@ -657,7 +657,7 @@
     <dependency>
       <groupId>com.github.git-moss</groupId>
       <artifactId>ConvertWithMoss</artifactId>
-      <version>21.0.0</version>
+      <version>22.1.0</version>
       <scope>test</scope>
       <exclusions>
         <exclusion>
