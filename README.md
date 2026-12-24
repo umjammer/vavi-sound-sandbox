@@ -71,6 +71,7 @@
  * sse (equalizer) spi ... (wip)
  * normalizer Java sound SPI ... (wip)
  * Mac AudioUnit synthesizer Java MIDI SPI ... (candidate to graduate)
+ * [Mac AudioUnit host gui](src/samples/java/audiounit/AudioUnitHostApplication.java) ... sample, controls installed AudioUnits by their own panels
  * JSyn synthesizer Java MIDI SPI ... (wip)
  * OPL3 ([about 60 formats](src/main/java/vavi/sound/opl3/readme.md)) synthesizer Java MIDI SPI ... (candidate to graduate)
  * [iTunes Library (rococoa) ... Music.app Music Database](https://github.com/umjammer/vavi-sound-sandbox/tree/master/src/main/java/vavix/rococoa/ituneslibrary)

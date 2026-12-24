@@ -65,8 +65,9 @@ public class AudioUnitParameterInfo extends Structure {
 
     // AudioUnitParameterOptions
     public static final int kAudioUnitParameterFlag_CFNameRelease = 1 << 4;
-    public static final int kAudioUnitParameterFlag_IsWritable = 1 << 30;
-    public static final int kAudioUnitParameterFlag_IsReadable = 1 << 29;
+    public static final int kAudioUnitParameterFlag_DisplayLogarithmic = 1 << 22;
+    public static final int kAudioUnitParameterFlag_IsReadable = 1 << 30;
+    public static final int kAudioUnitParameterFlag_IsWritable = 1 << 31;
 
     /** {@code char name[52]}, most audio units still fill it in */
     public byte[] name = new byte[52];
@@ -110,8 +111,18 @@ public class AudioUnitParameterInfo extends Structure {
         return id;
     }
 
+    /** the resolved name, {@link #cfNameString} may be ours to release, which must happen only once */
+    private String displayName;
+
     /** the display name, {@link #name} when there is one, else {@link #cfNameString} */
     public String name() {
+        if (displayName == null) {
+            displayName = readName();
+        }
+        return displayName;
+    }
+
+    private String readName() {
         int length = 0;
         while (length < name.length && name[length] != 0) {
             length++;
@@ -128,6 +139,19 @@ public class AudioUnitParameterInfo extends Structure {
             return value;
         }
         return String.valueOf(id);
+    }
+
+    public boolean isReadable() {
+        return (flags & kAudioUnitParameterFlag_IsReadable) != 0;
+    }
+
+    public boolean isWritable() {
+        return (flags & kAudioUnitParameterFlag_IsWritable) != 0;
+    }
+
+    /** whether the audio unit wants the value to be shown on a logarithmic scale */
+    public boolean isLogarithmic() {
+        return (flags & kAudioUnitParameterFlag_DisplayLogarithmic) != 0;
     }
 
     public Unit unit() {
