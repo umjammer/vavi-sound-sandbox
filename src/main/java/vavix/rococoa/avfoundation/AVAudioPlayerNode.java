@@ -9,6 +9,7 @@ package vavix.rococoa.avfoundation;
 import org.rococoa.ObjCBlock;
 import org.rococoa.ObjCBlocks.BlockLiteral;
 import org.rococoa.ObjCClass;
+import org.rococoa.cocoa.foundation.NSObject;
 
 
 /**
@@ -50,6 +51,21 @@ public abstract class AVAudioPlayerNode extends AVAudioNode {
     /** @param completionHandler {@link CompletionHandler} */
     public void scheduleBuffer(AVAudioPCMBuffer buffer, BlockLiteral completionHandler) {
         scheduleBuffer_completionHandler(buffer, completionHandler);
+    }
+
+    /** AVAudioPlayerNodeBufferOptions, the buffer repeats until {@link #stop()} */
+    public static final long AVAudioPlayerNodeBufferLoops = 1;
+
+    /**
+     * @param when AVAudioTime, nullable
+     * @param options AVAudioPlayerNodeBufferOptions
+     * @param completionHandler {@link CompletionHandler}, nullable
+     */
+    public abstract void scheduleBuffer_atTime_options_completionHandler(AVAudioPCMBuffer buffer, NSObject when, long options, BlockLiteral completionHandler);
+
+    /** plays the buffer over and over again until {@link #stop()} */
+    public void loopBuffer(AVAudioPCMBuffer buffer) {
+        scheduleBuffer_atTime_options_completionHandler(buffer, null, AVAudioPlayerNodeBufferLoops, null);
     }
 
     /** the engine must be running, otherwise this is a no-op. */

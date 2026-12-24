@@ -77,5 +77,8 @@ public abstract class AVAudioFile extends NSObject {
 
     public abstract void close();
 
+    /** @return AVAudioFramePosition, the number of sample frames in the file */
+    public abstract long length();
+
     public abstract AVAudioFormat processingFormat();
 }
